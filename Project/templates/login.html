@@ -1,0 +1,37 @@
+<!-- Login page - user authentication form -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Educational use disclaimer banner -->
+    <div style="background-color: #ff6b6b; color: white; padding: 12px; text-align: center; font-weight: bold;">
+        ⚠️ EDUCATIONAL USE ONLY - Misuse of this tool for unauthorized phishing is illegal and prohibited
+    </div>
+    
+    <div class="container">
+        <h1>Login</h1>
+        
+        <!-- display error if login fails -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        <!-- login form -->
+        <form method="POST">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+            
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">Login</button>
+        </form>
+        
+        <!-- link to register if no account -->
+        <p>Don't have an account? <a href="/register">Register</a></p>
+    </div>
+</body>
+</html>

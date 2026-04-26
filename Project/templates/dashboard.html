@@ -1,0 +1,93 @@
+<!-- Dashboard page - main hub for managing campaigns and email providers -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .provider-selector {
+            background-color: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 1px solid var(--border);
+        }
+        .provider-selector label {
+            margin-right: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .provider-selector select {
+            padding: 5px 10px;
+            margin-right: 10px;
+            width: auto;
+            display: inline-block;
+        }
+        .provider-selector button {
+            padding: 5px 15px;
+            display: inline-block;
+        }
+        .current-provider {
+            margin-top: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Educational use disclaimer banner -->
+    <div style="background-color: #ff6b6b; color: white; padding: 12px; text-align: center; font-weight: bold;">
+        ⚠️ EDUCATIONAL USE ONLY - Misuse of this tool for unauthorized phishing is illegal and prohibited
+    </div>
+    
+    <div class="container">
+        <h1>Dashboard - Welcome {{ username }}</h1>
+        <p><a href="/logout">Logout</a>{% if is_admin %} | <a href="/admin">Admin Page</a>{% endif %}</p>
+        
+        <!-- email provider selection section -->
+        <div class="card">
+            <div class="provider-selector">
+                <label>Select Email Provider:</label>
+                <form method="POST" action="/set-email-provider" style="display:inline;">
+                    <select name="provider" required>
+                        <option value="gmail" {% if selected_provider == 'gmail' %}selected{% endif %}>Gmail</option>
+                        <option value="outlook" {% if selected_provider == 'outlook' %}selected{% endif %}>Outlook</option>
+                    </select>
+                    <button type="submit">Set Provider</button>
+                </form>
+                <div class="current-provider">Currently using: <strong>{{ selected_provider }}</strong></div>
+            </div>
+        </div>
+        
+        <!-- campaigns list section -->
+        <h2>Your Campaigns</h2>
+        <p><a href="/create-campaign">Create New Campaign</a></p>
+        
+        {% if campaigns %}
+            <!-- table of campaigns with view/delete buttons -->
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border);">
+                    <th style="padding: 10px; text-align: left;">Campaign Name</th>
+                    <th style="padding: 10px; text-align: left;">Actions</th>
+                </tr>
+                {% for campaign in campaigns %}
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 10px;">{{ campaign[1] }} (ID: {{ campaign[0] }})</td>
+                        <td style="padding: 10px;">
+                            <!-- view button -->
+                            <a href="/campaign/{{ campaign[0] }}">View</a>
+                            <!-- delete button -->
+                            <form method="POST" action="/campaign/{{ campaign[0] }}/delete" style="display:inline; margin-left: 10px;">
+                                <button type="submit" style="background-color: #d32f2f; color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer;" onclick="return confirm('Delete campaign? Cannot be undone.')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No campaigns yet. <a href="/create-campaign">Create one</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>

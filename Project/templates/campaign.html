@@ -1,0 +1,100 @@
+<!-- Campaign details page - manage phishing campaign targets and email content -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campaign</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        // Select template and auto-fill subject and body
+        function selectTemplate() {
+            const select = document.getElementById('template-select');
+            const option = select.options[select.selectedIndex];
+            if (option.value) {
+                // if template selected, fill in subject and body
+                document.querySelector('input[name="subject"]').value = option.dataset.subject;
+                document.querySelector('textarea[name="body"]').value = option.dataset.body;
+            } else {
+                // clear fields if custom email is selected
+                document.querySelector('input[name="subject"]').value = '';
+                document.querySelector('textarea[name="body"]').value = '';
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Educational use disclaimer banner -->
+    <div style="background-color: #ff6b6b; color: white; padding: 12px; text-align: center; font-weight: bold;">
+        ⚠️ EDUCATIONAL USE ONLY - Misuse of this tool for unauthorized phishing is illegal and prohibited
+    </div>
+    
+    <div class="container">
+        <h1>Campaign Details</h1>
+        <p><a href="/dashboard">Back to Dashboard</a>{% if is_admin %} | <a href="/admin">Admin Page</a>{% endif %} | <a href="/campaign/{{ campaign[0] }}/analytics">View Analytics</a></p>
+        
+        {% if campaign %}
+            <h2>{{ campaign[1] }}</h2>
+            <p>Campaign ID: {{ campaign[0] }}</p>
+            <p>Owner ID: {{ campaign[2] }}</p>
+            
+            <!-- add target emails section -->
+            <div class="card">
+                <h3>Add Target Email</h3>
+                <form method="POST" action="/campaign/{{ campaign[0] }}/add-target">
+                    <label>Email:</label>
+                    <input type="email" name="email" required>
+                    
+                    <button type="submit">Add Target</button>
+                </form>
+            </div>
+            
+            <!-- list of target emails section -->
+            <div class="card">
+                <h3>Targets</h3>
+                {% if targets %}
+                    <table>
+                        <tr><th>Email</th><th>Action</th></tr>
+                        {% for t in targets %}
+                            <tr>
+                                <td>{{ t[2] }}</td>
+                                <td>
+                                    <!-- remove button for each target -->
+                                    <form method="POST" action="/campaign/{{ campaign[0] }}/remove-target/{{ t[0] }}" style="display:inline;">
+                                        <button type="submit" onclick="return confirm('Remove this email?')">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </table>
+                {% else %}
+                    <p>No targets added yet.</p>
+                {% endif %}
+            </div>
+
+            <!-- send email section - template selector and compose email -->
+            <div class="card">
+                <h3>Send Email</h3>
+                <form method="POST" action="/campaign/{{ campaign[0] }}/send">
+                    <!-- template dropdown with auto-fill -->
+                    <label>Select Template:</label>
+                    <select id="template-select" onchange="selectTemplate()" style="margin-bottom: 15px;">
+                        <option value="">-- Custom Email --</option>
+                        {% for tmpl in templates %}
+                            <option value="{{ tmpl[0] }}" data-subject="{{ tmpl[2] }}" data-body="{{ tmpl[3] }}">{{ tmpl[1] }}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    <label>Subject:</label>
+                    <input type="text" name="subject" value="" required>
+                    
+                    <label>Body (HTML allowed):</label>
+                    <textarea name="body" required>{{ default_body }}</textarea>
+                    
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        {% else %}
+            <p class="error">Campaign not found</p>
+        {% endif %}
+    </div>
+</body>
+</html>

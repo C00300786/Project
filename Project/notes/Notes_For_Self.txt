@@ -1,0 +1,85 @@
+ 21/01/26
+        proj steps
+
+        1 core data model campaign
+            users(test users)
+            Campaigns
+            email interaction events
+            link interaction events
+            cridential events
+            device information
+            geolocation
+
+        2 campain and user setup
+            admin only pages for
+                creation of test users
+                creation of phising campaings
+            assement of users to campaign
+        
+        3 Email Delivery + identifiers
+            attach unique identifires for
+                users (to know who target is)
+                campaign(to know when it was launched and by who)
+                make sure every email can be traced back to these things
+
+        4 Email Open Tracking
+            records when#
+                a email is opened
+                the first time it was opened
+                timestamps of these events
+            stores
+                user id
+                campaign id
+                opened T/F
+                open time (if opened)
+        
+        5 link click Tracking
+            record click event
+                the user and campaign its from
+                and timestamp it happend
+            store 
+                if has been cliked
+                time to click
+        
+        6 landing page
+            make a fake page that
+                acctepts user input
+                records submisinon as a event
+                preservers submetted values as evidence
+            store
+                if submision has occured T/F
+                timestamp
+                Campaign and user its from
+
+        7 device data collection  
+            collect device meta data
+                browser
+                OS
+                Device type(mobile or PC)
+                screen resolution 
+                timezone
+            store in dedicated table
+        
+        8 geolocation data collection
+            for each interaction
+                get genral location from ip
+                record
+                    country
+                    region
+                    Network(ISP)
+        
+        9 Event Correlation
+            make sure all data collected can be
+                correlated by user
+                correlated by campaign
+                combine matching sets
+        
+        10 data validation and testing
+            run test campaigns
+            confirm
+                events being logged correctly
+                no missing refs
+                timestams make sence
+        
+        aftrer this if have time 
+        intergrate a ai to give users a risk score

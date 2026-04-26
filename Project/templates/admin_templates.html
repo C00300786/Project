@@ -1,0 +1,63 @@
+<!-- Admin templates management page - create and manage email templates (admin only) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Email Templates</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Email Templates Manager</h1>
+        <p><a href="/admin">Back to Admin Panel</a> | <a href="/dashboard">Back to Dashboard</a></p>
+        
+        <!-- display error if template creation fails -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        <!-- create new template form -->
+        <h2>Create New Template</h2>
+        <form method="POST">
+            <label>Template Name:</label>
+            <input type="text" name="name" required>
+            
+            <label>Subject:</label>
+            <input type="text" name="subject" required>
+            
+            <label>Body (HTML allowed):</label>
+            <textarea name="body" required></textarea>
+            
+            <button type="submit">Create Template</button>
+        </form>
+        
+        <!-- list existing templates -->
+        <h2>Existing Templates</h2>
+        {% if templates %}
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Body Preview</th>
+                    <th>Action</th>
+                </tr>
+                <!-- loop through templates and show each one -->
+                {% for tmpl in templates %}
+                    <tr>
+                        <td>{{ tmpl[1] }}</td>
+                        <td>{{ tmpl[2] }}</td>
+                        <td>{{ tmpl[3][:100] }}...</td>
+                        <td>
+                            <!-- delete button for each template -->
+                            <form method="POST" action="/admin/templates/{{ tmpl[0] }}/delete" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Delete this template?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No templates created yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

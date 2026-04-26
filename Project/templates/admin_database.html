@@ -1,0 +1,115 @@
+<!-- Admin database query tool - write and execute SQL queries -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Database Query</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Database Query Tool</h1>
+        <p><a href="/admin">Back to Admin Panel</a> | <a href="/admin/templates">Templates Manager</a></p>
+        
+        <!-- list of databases/tables -->
+        <div class="card">
+            <h2>Database Tables</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 15px;">Click a button to view all data from that table:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                {% if tables %}
+                    <!-- loop through tables and create button for each -->
+                    {% for table in tables %}
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="query" value="SELECT * FROM {{ table }};"/>
+                            <button type="submit" style="padding: 8px 16px; background-color: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">{{ table }}</button>
+                        </form>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: var(--text-secondary);">No tables found in database</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- query input form -->
+        <div class="card">
+            <h2>Execute SQL Query</h2>
+            {% if error %}
+                <p class="error" style="color: #d32f2f;">Error: {{ error }}</p>
+            {% endif %}
+            
+            <form method="POST">
+                <label>SQL Query:</label>
+                <textarea name="query" placeholder="SELECT * FROM Users;" style="height: 100px; font-family: monospace; padding: 10px; border: 1px solid var(--border); background-color: var(--bg-secondary); color: var(--text-primary);">{{ query or '' }}</textarea>
+                
+                <button type="submit" style="margin-top: 10px;">Execute</button>
+            </form>
+        </div>
+        
+        <!-- display results -->
+        {% if results is not none %}
+            <div class="card">
+                <h2>Results</h2>
+                
+                <!-- if results is a string (success message) -->
+                {% if results is string %}
+                    <p style="color: #4CAF50; font-weight: bold;">{{ results }}</p>
+                
+                <!-- if results is a list of rows -->
+                {% else %}
+                    {% if results|length > 0 %}
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border);">
+                                <!-- show column headers -->
+                                {% if columns|length > 0 %}
+                                    {% for col in columns %}
+                                        <th style="padding: 10px; text-align: left; border: 1px solid var(--border); font-weight: bold;">{{ col }}</th>
+                                    {% endfor %}
+                                {% else %}
+                                    {% if results[0] %}
+                                        {% for i in range(results[0]|length) %}
+                                            <th style="padding: 10px; text-align: left; border: 1px solid var(--border);">Column {{ i + 1 }}</th>
+                                        {% endfor %}
+                                    {% endif %}
+                                {% endif %}
+                            </tr>
+                            <!-- show each row -->
+                            {% for row in results %}
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    {% for cell in row %}
+                                        <td style="padding: 10px; border: 1px solid var(--border); word-break: break-word;">{{ cell }}</td>
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </table>
+                    {% else %}
+                        <p>No results returned from query</p>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endif %}
+        
+        <!-- helpful queries reference -->
+        <div class="card">
+            <h2>Quick Query Reference</h2>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 15px;">Copy and paste these queries to explore the database</p>
+            <ul style="font-family: monospace; background-color: var(--bg-secondary); padding: 15px; border-radius: 4px; line-height: 1.8;">
+                <li><code>SELECT * FROM Users;</code></li>
+                <li><code>SELECT * FROM Campaigns;</code></li>
+                <li><code>SELECT * FROM Campaign_Targets;</code></li>
+                <li><code>SELECT * FROM Email_interactions;</code></li>
+                <li><code>SELECT * FROM Link_interactions;</code></li>
+                <li><code>SELECT * FROM Email_Templates;</code></li>
+                <li><code>SELECT * FROM Device_info;</code></li>
+                <li><code>SELECT * FROM GeoLoc;</code></li>
+                <li><code>SELECT COUNT(*) FROM Users;</code></li>
+                <li><code>SELECT COUNT(*) FROM Email_interactions WHERE interaction_type = 'open';</code></li>
+            </ul>
+        </div>
+        
+        <!-- warning section -->
+        <div class="card" style="border-left: 4px solid #d32f2f;">
+            <h3 style="color: #d32f2f;">⚠️ Warning</h3>
+            <p style="color: var(--text-secondary);">You have full database access. Be careful with DELETE and UPDATE queries - they cannot be undone.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!-- Admin audit logs page - view all user actions -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audit Logs</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-secondary);
+        }
+        .audit-table th {
+            background-color: var(--bg-tertiary);
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid var(--accent);
+        }
+        .audit-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        .audit-table tr:hover {
+            background-color: var(--bg-tertiary);
+        }
+        .action {
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .create {
+            color: #4caf50;
+        }
+        .send {
+            color: #2196f3;
+        }
+        .add {
+            color: #ff9800;
+        }
+        .remove {
+            color: #f44336;
+        }
+        .delete {
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <!-- Educational use disclaimer banner -->
+    <div style="background-color: #ff6b6b; color: white; padding: 12px; text-align: center; font-weight: bold;">
+        ⚠️ EDUCATIONAL USE ONLY - Misuse of this tool for unauthorized phishing is illegal and prohibited
+    </div>
+    
+    <div class="container">
+        <h1>Audit Logs</h1>
+        <p><a href="/admin">← Back to Admin</a></p>
+        
+        <!-- export database tables section -->
+        <div class="card">
+            <h3>Export Database Tables</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 15px;">Export any table to Excel format:</p>
+            <form method="POST" action="/admin/export-table" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <select name="table_name" required style="padding: 8px; background-color: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--accent); border-radius: 4px;">
+                    <option value="">Select a table to export...</option>
+                    <option value="Users">Users</option>
+                    <option value="Campaigns">Campaigns</option>
+                    <option value="Campaign_Targets">Campaign Targets</option>
+                    <option value="Email_interactions">Email Interactions</option>
+                    <option value="Link_interactions">Link Interactions</option>
+                    <option value="Device_info">Device Info</option>
+                    <option value="GeoLoc">Geolocation Data</option>
+                    <option value="Email_Templates">Email Templates</option>
+                    <option value="Audit_Log">Audit Logs</option>
+                </select>
+                <button type="submit" style="padding: 8px 16px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">📥 Export</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h3>All User Actions (Last 500)</h3>
+            <p style="color: var(--text-secondary);">This log tracks all important actions for security and compliance.</p>
+            
+            {% if logs %}
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Campaign ID</th>
+                            <th>Description</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in logs %}
+                            <tr>
+                                <td><strong>{{ log[1] }}</strong></td>
+                                <td>
+                                    <span class="action {% if 'CREATE' in log[2] %}create{% elif 'SEND' in log[2] %}send{% elif 'ADD' in log[2] %}add{% elif 'REMOVE' in log[2] %}remove{% elif 'DELETE' in log[2] %}delete{% endif %}">
+                                        {{ log[2] }}
+                                    </span>
+                                </td>
+                                <td>{{ log[3] if log[3] else '—' }}</td>
+                                <td>{{ log[4] }}</td>
+                                <td style="color: var(--text-secondary); font-size: 13px;">{{ log[5] }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: var(--text-secondary);">No audit logs found.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

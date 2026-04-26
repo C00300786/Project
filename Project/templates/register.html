@@ -1,0 +1,32 @@
+<!-- Register page - new user signup form -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Register</h1>
+        
+        <!-- display error message if registration fails -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        
+        <!-- registration form -->
+        <form method="POST">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+            
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">Register</button>
+        </form>
+        
+        <!-- link to login if user already has account -->
+        <p>Already have an account? <a href="/login">Login</a></p>
+    </div>
+</body>
+</html>

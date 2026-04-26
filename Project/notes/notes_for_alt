@@ -1,0 +1,54 @@
+ain plan from first day starting for defence proj 19/01/2026
+
+Tools and their use
+    pyton - main language 
+    pandas - this is used for data handleing
+    numpy - data handeling too
+    scikit-learn - for AI macine learning
+    nltk - text proccesing
+    flask - for web app (only add if have time/ if going good)
+    matplotlib - keep for now used for graphs( not sure if i want them yet)
+steps
+    1 Get dataset
+        need to find a dataset 
+        if possible a csv with email text and label 
+        prob will need to us a ai to find if there are any free ones like this
+        (edit) it sugested the Kaggle Phishing Email Dataset
+
+    2 load data set
+        download it and put it into Data folder
+
+    3 Proceess the text
+        i need to make the emails easy for the computer to understand
+        make it all lowercase and remove puncuation 
+        remove common words like "the", "and" etc
+        remove number and extra spaces
+        replace urls with placeholders
+        gonna have to automate this because 
+        doing this for more than like 2 emails in the set would be a pain
+
+    4 extract metadata fetures(if possible )
+        get sender domain and url dimains
+        check if they match claimed brand in email
+        count number if hyoerlinks
+        check if reply-to goes to same domain as sender
+
+    5 convert text to numbers
+        convert the text to numbers that Mechine learning can use,
+        use TF-IDF Vectorizer through scikit-learn to make it as simple
+        and easy as possible
+    
+    6 combine outputs from step 4 and 5(if )
+        will need to make output from 4 will need to be numbers some bool some count?
+    
+    7 seperate data into testing and training
+
+    8 train model
+
+    9 see how accuret it is
+
+    10 make perdection function
+        have function automactivly do steps 3 to 6 in order with new email then
+        have ai say if they are Phishing or not
+    
+    11 make web app for it ( only if have time)
